@@ -1,0 +1,36 @@
+[package]
+name = "ferrocord"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Installer for custom Discord tweaks"
+default-run = "ferrocord"
+
+[dependencies]
+# The window: egui drawn with OpenGL. No web view, no extra DLLs.
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11"] }
+
+[target.'cfg(windows)'.dependencies]
+# Native "pick a folder" and error dialogs.
+rfd = { version = "0.15", default-features = false }
+
+[build-dependencies]
+# Puts the icon and version info into the .exe.
+embed-resource = "3"
+
+[[bin]]
+# The installer window: this is the .exe to hand out.
+name = "ferrocord"
+path = "src/main.rs"
+
+[[bin]]
+# The same installer as a command line tool, for scripts and testing.
+name = "ferrocord-cli"
+path = "src/bin/ferrocord-cli/main.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
