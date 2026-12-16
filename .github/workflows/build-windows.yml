@@ -2,10 +2,6 @@ name: Build FerroCord for Windows
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      
-main
 
 jobs:
   build:
@@ -13,7 +9,7 @@ jobs:
 
     steps:
       
-name: Download source code
+name: Checkout repository
       uses: actions/checkout@v4
 
       
@@ -22,11 +18,11 @@ name: Install Rust
 
       
 name: Build FerroCord
-      working-directory: ferrocord-windows-build-ready/ferrocord
       run: cargo build --release --bin ferrocord
+      working-directory: ferrocord-windows-build-ready/ferrocord
 
       
-name: Upload Windows EXE
+name: Upload EXE
       uses: actions/upload-artifact@v4
       with:
         name: FerroCord-Windows-x64
